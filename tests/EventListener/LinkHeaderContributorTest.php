@@ -144,7 +144,7 @@ final class LinkHeaderContributorTest extends TestCase
     public function testAnEmptyCachedHeaderIsNotEmitted(): void
     {
         $cache = new ArrayAdapter();
-        $item = $cache->getItem('koh_api_catalog.link.WEB_DE.de_DE');
+        $item = $cache->getItem($this->context()->cacheKey('koh_api_catalog.link'));
         $item->set('');
         $cache->save($item);
 
@@ -159,7 +159,7 @@ final class LinkHeaderContributorTest extends TestCase
     public function testANonStringCacheEntryIsRebuilt(): void
     {
         $cache = new ArrayAdapter();
-        $item = $cache->getItem('koh_api_catalog.link.WEB_DE.de_DE');
+        $item = $cache->getItem($this->context()->cacheKey('koh_api_catalog.link'));
         $item->set(['not', 'a', 'header']);
         $cache->save($item);
 
