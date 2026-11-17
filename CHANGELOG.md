@@ -1,3 +1,13 @@
+## [1.1.46](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.45...v1.1.46) (2026-11-17)
+
+### :bug: Fixes
+
+* **composer:** point homepage at the package page ([2655c3b](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/2655c3bbba4b577af689567fb5c46107f3504a2f))
+
+### :white_check_mark: Tests
+
+* derive the cache key through AgentContext::cacheKey() ([9a0c747](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/9a0c7476dce44e9f5e2742727f4b5010c670309a))
+
 ## [1.1.45](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.44...v1.1.45) (2026-10-30)
 
 ### :repeat: Chores
