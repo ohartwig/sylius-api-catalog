@@ -1,3 +1,9 @@
+## [1.1.47](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.46...v1.1.47) (2026-11-17)
+
+### :repeat: Chores
+
+* **deps:** update composer packages ([9fe619f](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/9fe619fe505a2d7b7879a23ef866884af79f7bd4))
+
 ## [1.1.46](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.45...v1.1.46) (2026-11-17)
 
 ### :bug: Fixes
