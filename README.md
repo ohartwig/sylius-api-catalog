@@ -70,6 +70,42 @@ breaks the storefront. The assembled line is cached per channel and locale;
 walking every provider on each page view would charge ordinary shoppers for a
 discovery feature.
 
+## AI Catalog (ARD)
+
+The same registries also feed an [AI Catalog](https://ai-catalog.io/) (v0.9)
+whose entries carry the [ARD](https://agenticresourcediscovery.org/) discovery
+terms, served at:
+
+| Path | Why |
+|---|---|
+| `/.well-known/ard.json` | ARD's well-known location |
+| `/.well-known/ai-catalog.json` | its predecessor, which consumers may still consult and scanners do |
+
+One entry per registered agent endpoint with a protocol (MCP server card,
+A2A agent card, UCP, ACP, Poppy), one per agent skill, the RFC 9727 linkset,
+and the documents registered as `describedby` of the origin (llms.txt).
+OAuth and Web Bot Auth metadata are left out — they are how a client
+authenticates to the listed artefacts, not artefacts — and so are endpoints
+without a protocol, which the linkset describes.
+
+Identifiers are `urn:air:<channel host>:<name>`; the host comes from the
+channel, never the request. Known entries carry two or three ARD
+`representativeQueries` naming the shop; replace them per key:
+
+```yaml
+koh_api_catalog:
+    ai_catalog:
+        enabled: true
+        representative_queries:
+            mcp: ['search the %shop% humidor', 'check stock of a cigar at %shop%']
+            skill:catalogue-search: ['find a cigar by name at %shop%']
+```
+
+Served as `application/json` (the catalog spec admits a generic JSON type),
+with CORS open like every discovery document. Nothing registered is 404.
+Point crawlers at it with `Agentmap:` in robots.txt (koh/sylius-robots-txt,
+option `agentmaps`).
+
 ## Decommission
 
 Remove the `composer require`, the bundle entry, the route import and

@@ -7,7 +7,11 @@ declare(strict_types=1);
 
 use Koh\SyliusAgentContracts\Context\AgentContextFactoryInterface;
 use Koh\SyliusAgentContracts\Http\AgentJsonResponder;
+use Koh\SyliusAgentContracts\Registry\AgentEndpointRegistry;
+use Koh\SyliusAgentContracts\Registry\AgentSkillRegistry;
 use Koh\SyliusAgentContracts\Registry\ApiCatalogRegistry;
+use Koh\SyliusApiCatalog\AiCatalog\AiCatalogBuilder;
+use Koh\SyliusApiCatalog\Controller\AiCatalogController;
 use Koh\SyliusApiCatalog\Controller\ApiCatalogController;
 use Koh\SyliusApiCatalog\EventListener\LinkHeaderContributor;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -23,6 +27,24 @@ return static function (ContainerConfigurator $container): void {
             service(ApiCatalogRegistry::class),
             service(AgentContextFactoryInterface::class),
             service(AgentJsonResponder::class),
+        ])
+        ->public()
+        ->tag('controller.service_arguments');
+
+    $services->set(AiCatalogBuilder::class)
+        ->args([
+            service(AgentEndpointRegistry::class),
+            service(AgentSkillRegistry::class),
+            service(ApiCatalogRegistry::class),
+            param('koh_api_catalog.ai_catalog.representative_queries'),
+        ]);
+
+    $services->set(AiCatalogController::class)
+        ->args([
+            service(AiCatalogBuilder::class),
+            service(AgentContextFactoryInterface::class),
+            service(AgentJsonResponder::class),
+            param('koh_api_catalog.ai_catalog.enabled'),
         ])
         ->public()
         ->tag('controller.service_arguments');

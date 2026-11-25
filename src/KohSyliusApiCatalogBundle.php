@@ -37,6 +37,19 @@ final class KohSyliusApiCatalogBundle extends AbstractBundle
                     ->defaultValue(3600)
                     ->info('How long the assembled Link header line is cached, per channel and locale.')
                 ->end()
+                ->arrayNode('ai_catalog')
+                    ->addDefaultsIfNotSet()
+                    ->info('AI Catalog / ARD manifest at /.well-known/ard.json and /.well-known/ai-catalog.json.')
+                    ->children()
+                        ->booleanNode('enabled')->defaultTrue()->end()
+                        ->arrayNode('representative_queries')
+                            ->info('ARD representativeQueries per entry key (mcp, a2a, ucp, acp, poppy, api-catalog, llms, skill:<id>); %shop% is the channel name. Replaces the default for that key.')
+                            ->useAttributeAsKey('key')
+                            ->arrayPrototype()->scalarPrototype()->end()->end()
+                            ->defaultValue([])
+                        ->end()
+                    ->end()
+                ->end()
             ->end();
     }
 
@@ -47,6 +60,10 @@ final class KohSyliusApiCatalogBundle extends AbstractBundle
     {
         $builder->setParameter('koh_api_catalog.link_headers', (bool) ($config['link_headers'] ?? true));
         $builder->setParameter('koh_api_catalog.ttl', (int) ($config['ttl'] ?? 3600));
+
+        $ai = \is_array($config['ai_catalog'] ?? null) ? $config['ai_catalog'] : [];
+        $builder->setParameter('koh_api_catalog.ai_catalog.enabled', (bool) ($ai['enabled'] ?? true));
+        $builder->setParameter('koh_api_catalog.ai_catalog.representative_queries', $ai['representative_queries'] ?? []);
 
         $container->import('../config/services.php');
     }
