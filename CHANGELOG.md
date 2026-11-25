@@ -1,3 +1,9 @@
+## [1.2.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.48...v1.2.0) (2026-11-25)
+
+### :sparkles: Features
+
+* serve an AI Catalog / ARD manifest ([d265acc](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/d265accc251b9f1bb1b8d455f500d9f91bdbf06f))
+
 ## [1.1.48](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.47...v1.1.48) (2026-11-20)
 
 ### :repeat: Chores
