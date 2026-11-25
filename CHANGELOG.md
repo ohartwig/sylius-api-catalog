@@ -1,3 +1,9 @@
+## [1.2.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.0...v1.2.1) (2026-11-25)
+
+### :repeat: Chores
+
+* **deps:** update dependency symfony/cache to ^7.4.24 ([c9ff899](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/c9ff899d1a1591521078bfee34b99dc95f66f40b))
+
 ## [1.2.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.1.48...v1.2.0) (2026-11-25)
 
 ### :sparkles: Features
