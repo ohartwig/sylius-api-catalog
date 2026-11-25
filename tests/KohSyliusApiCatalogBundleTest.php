@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace Koh\SyliusApiCatalog\Tests;
 
+use Koh\SyliusApiCatalog\AiCatalog\AiCatalogBuilder;
+use Koh\SyliusApiCatalog\Controller\AiCatalogController;
 use Koh\SyliusApiCatalog\Controller\ApiCatalogController;
 use Koh\SyliusApiCatalog\EventListener\LinkHeaderContributor;
 use Koh\SyliusApiCatalog\KohSyliusApiCatalogBundle;
@@ -130,6 +132,40 @@ final class KohSyliusApiCatalogBundleTest extends TestCase
         $methods = $this->routes()->get('koh_api_catalog')?->getMethods();
 
         self::assertSame(['GET', 'HEAD'], $methods);
+    }
+
+    /** ARD's path and its predecessor serve the same controller. */
+    public function testTheAiCatalogIsServedAtBothWellKnownPaths(): void
+    {
+        foreach (['koh_ai_catalog_ard' => '/.well-known/ard.json', 'koh_ai_catalog' => '/.well-known/ai-catalog.json'] as $name => $path) {
+            $route = $this->routes()->get($name);
+
+            self::assertNotNull($route, $name.' is missing');
+            self::assertSame($path, $route->getPath());
+            self::assertSame(AiCatalogController::class, $route->getDefault('_controller'));
+            self::assertSame(['GET', 'HEAD'], $route->getMethods());
+        }
+    }
+
+    public function testTheAiCatalogControllerIsAServiceControllerWiredToItsSwitch(): void
+    {
+        $container = $this->load(['ai_catalog' => ['enabled' => false, 'representative_queries' => ['mcp' => ['find cigars']]]]);
+        $definition = $container->getDefinition(AiCatalogController::class);
+
+        self::assertTrue($definition->isPublic());
+        self::assertNotEmpty($definition->getTag('controller.service_arguments'));
+        self::assertSame('%koh_api_catalog.ai_catalog.enabled%', (string) $definition->getArgument(3));
+        self::assertFalse($container->getParameter('koh_api_catalog.ai_catalog.enabled'));
+        self::assertSame(['mcp' => ['find cigars']], $container->getParameter('koh_api_catalog.ai_catalog.representative_queries'));
+        self::assertTrue($container->hasDefinition(AiCatalogBuilder::class));
+    }
+
+    public function testTheAiCatalogIsOnByDefault(): void
+    {
+        $container = $this->load([]);
+
+        self::assertTrue($container->getParameter('koh_api_catalog.ai_catalog.enabled'));
+        self::assertSame([], $container->getParameter('koh_api_catalog.ai_catalog.representative_queries'));
     }
 
     private function routes(): RouteCollection
