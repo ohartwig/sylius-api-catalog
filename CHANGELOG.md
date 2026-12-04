@@ -1,3 +1,9 @@
+## [1.2.3](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.2...v1.2.3) (2026-12-04)
+
+### :repeat: Chores
+
+* **deps:** allow PHPUnit 13 beside 11.5 ([539e54a](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/539e54a2a752939cd6bbea6e2497d7047087548f))
+
 ## [1.2.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.1...v1.2.2) (2026-11-28)
 
 ### :repeat: Chores
