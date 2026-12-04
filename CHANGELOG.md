@@ -1,3 +1,9 @@
+## [1.2.4](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.3...v1.2.4) (2026-12-04)
+
+### :repeat: Chores
+
+* **deps:** update dependency phpstan/extension-installer to ^1.4.4 ([6ad96a5](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/6ad96a583778970fee861fbe3d26d57b65578e6f))
+
 ## [1.2.3](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.2...v1.2.3) (2026-12-04)
 
 ### :repeat: Chores
