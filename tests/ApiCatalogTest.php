@@ -21,7 +21,6 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final class ApiCatalogTest extends TestCase
 {
@@ -29,7 +28,10 @@ final class ApiCatalogTest extends TestCase
     {
         $response = ($this->controller())(new Request());
 
-        self::assertSame('application/linkset+json; charset=utf-8', $response->headers->get('Content-Type'));
+        self::assertSame(
+            'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"; charset=utf-8',
+            $response->headers->get('Content-Type'),
+        );
     }
 
     public function testEntriesAreSerialisedPerRfc9727(): void
@@ -44,12 +46,30 @@ final class ApiCatalogTest extends TestCase
         self::assertSame('application/json', $entry['service-desc'][0]['type']);
     }
 
-    /** An empty linkset claims the origin exposes nothing — not the same as "no API installed". */
-    public function testEmptyRegistryIs404(): void
+    /** RFC 9727 §2: GET always resolves to a catalog document, even an empty one. */
+    public function testEmptyRegistryYieldsAnEmptyLinkset(): void
     {
-        $this->expectException(NotFoundHttpException::class);
+        $response = ($this->controller([]))(new Request());
 
-        ($this->controller([]))(new Request());
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame(
+            ['linkset' => []],
+            json_decode((string) $response->getContent(), true, 512, \JSON_THROW_ON_ERROR),
+        );
+    }
+
+    /** RFC 9727 §2: a HEAD request to the well-known URI answers with the api-catalog Link. */
+    public function testHeadAndGetCarryTheApiCatalogLink(): void
+    {
+        $response = ($this->controller())(Request::create('/.well-known/api-catalog', 'HEAD'));
+
+        self::assertSame(
+            '<https://shop.example.com/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+            $response->headers->get('Link'),
+        );
+
+        $empty = ($this->controller([]))(Request::create('/.well-known/api-catalog', 'HEAD'));
+        self::assertStringContainsString('rel="api-catalog"', (string) $empty->headers->get('Link'));
     }
 
     /**
