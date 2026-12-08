@@ -12,7 +12,6 @@ use Koh\SyliusAgentContracts\Http\AgentJsonResponder;
 use Koh\SyliusAgentContracts\Registry\ApiCatalogRegistry;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Serves the RFC 9727 API catalog.
@@ -23,6 +22,9 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class ApiCatalogController
 {
     public const CONTENT_TYPE = 'application/linkset+json';
+
+    /** Profile URI registered by RFC 9727 §7.3, signalled per §4.2. */
+    public const PROFILE = 'https://www.rfc-editor.org/info/rfc9727';
 
     public function __construct(
         private readonly ApiCatalogRegistry $registry,
@@ -36,17 +38,23 @@ final class ApiCatalogController
         $context = $this->contextFactory->create();
         $entries = $this->registry->all($context);
 
-        // An empty linkset is a valid document that says "this origin exposes
-        // nothing" — a claim, and the wrong one, when the real answer is that
-        // no API bundle is installed yet.
-        if ([] === $entries) {
-            throw new NotFoundHttpException('No API catalog entries are registered.');
-        }
-
-        return $this->responder->respond(
+        // RFC 9727 §2: a publisher supporting the well-known URI SHALL resolve
+        // GET with a catalog document. With no API bundle installed that is a
+        // valid, empty linkset (RFC 9264) rather than a 404, so a client can
+        // tell "supports the URI, lists nothing yet" from "does not support it".
+        $response = $this->responder->respond(
             ['linkset' => array_map(static fn ($entry): array => $entry->toArray(), $entries)],
-            self::CONTENT_TYPE,
+            self::CONTENT_TYPE.'; profile="'.self::PROFILE.'"',
             request: $request,
         );
+
+        // RFC 9727 §2: HEAD (and GET) carry the api-catalog link relation of §3.
+        $response->headers->set('Link', \sprintf(
+            '<%s>; rel="api-catalog"; type="%s"',
+            $context->url('/.well-known/api-catalog'),
+            self::CONTENT_TYPE,
+        ));
+
+        return $response;
     }
 }

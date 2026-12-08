@@ -49,9 +49,11 @@ Add your own by implementing `ApiCatalogEntryProviderInterface` from
 `koh/sylius-agent-contracts` — container-wide autoconfiguration picks it up, so a
 service in your `App\` namespace needs no wiring.
 
-With nothing registered the route returns **404**. An empty linkset is a valid
-document that claims the origin exposes nothing — a claim, and the wrong one,
-when the truth is that no API bundle is installed yet.
+With nothing registered the route still returns **200** with an empty linkset
+(`{"linkset": []}`): RFC 9727 §2 requires the well-known URI to resolve to a
+catalog document. The response is `application/linkset+json` with the RFC 9727
+`profile` parameter, and GET and HEAD both carry the `api-catalog` `Link`
+header (§2, §3).
 
 ## Link headers
 
