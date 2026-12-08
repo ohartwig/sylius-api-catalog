@@ -1,3 +1,9 @@
+## [1.2.6](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.5...v1.2.6) (2026-12-08)
+
+### :bug: Fixes
+
+* follow RFC 9727 for the api-catalog well-known URI ([b305815](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/b3058157fdded1310eaea85cb9183c2cdeff662e))
+
 ## [1.2.5](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.4...v1.2.5) (2026-12-05)
 
 ### :repeat: Chores
