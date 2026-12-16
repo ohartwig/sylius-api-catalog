@@ -39,7 +39,7 @@
         "phpstan/extension-installer": "^1.4.4",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^11.5.58 || ^13.4.8",
-        "symfony/cache": "^7.4.26"
+        "symfony/cache": "^7.4.27"
     },
     "autoload": {
         "psr-4": {
