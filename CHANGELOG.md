@@ -1,3 +1,9 @@
+## [1.2.10](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.9...v1.2.10) (2026-12-23)
+
+### :bug: Fixes
+
+* drop the unused symfony/web-link requirement ([3218f21](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/3218f21cdd0605a8a412849931a45b528cff0a4b))
+
 ## [1.2.9](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.8...v1.2.9) (2026-12-23)
 
 ### :repeat: Continuous Integrations
