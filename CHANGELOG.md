@@ -1,3 +1,13 @@
+## [1.2.11](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.10...v1.2.11) (2026-12-31)
+
+### :repeat: Continuous Integrations
+
+* drop the packagist-submit include ([33c66b7](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/33c66b7d2cbd9ffa0b8ecc153bec524630a3fb91))
+
+### :repeat: Chores
+
+* **deps:** update dependency symfony/cache to ^7.4.28 ([2a2f0dd](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/commit/2a2f0dd0f829a3f76e73611a3fea825d34550054))
+
 ## [1.2.10](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-api-catalog/compare/v1.2.9...v1.2.10) (2026-12-23)
 
 ### :bug: Fixes
